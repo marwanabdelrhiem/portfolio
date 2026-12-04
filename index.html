@@ -3,603 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marwan AbdelRahim — Flutter Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<title>Marwan AbdelRahim | Flutter Developer</title>
+<meta name="description" content="Marwan AbdelRahim, Flutter and Dart mobile developer based in Suez, Egypt.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --md-sys-color-background: #0d1117;
-  --md-sys-color-surface: #161b22;
-  --md-sys-color-surface-variant: #21262d;
-  --md-sys-color-primary: #58a6ff;
-  --md-sys-color-secondary: #3fb950;
-  --md-sys-color-tertiary: #f78166;
-  --md-sys-color-on-background: #e6edf3;
-  --md-sys-color-on-surface: #c9d1d9;
-  --md-sys-color-on-surface-variant: #8b949e;
-  --md-sys-color-outline: #30363d;
-  --md-sys-color-outline-variant: #21262d;
-  --flutter-blue: #54c5f8;
-  --flutter-sky: #01579b;
-  --flutter-dark: #0553b1;
-  --elevation-1: 0 1px 3px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.5);
-  --elevation-2: 0 3px 6px rgba(0,0,0,.4), 0 3px 6px rgba(0,0,0,.5);
-  --elevation-3: 0 10px 20px rgba(0,0,0,.4), 0 6px 6px rgba(0,0,0,.5);
-  --shape-sm: 8px; --shape-md: 12px; --shape-lg: 16px;
-  --shape-xl: 28px; --shape-full: 9999px;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--md-sys-color-background); color: var(--md-sys-color-on-background); font-family: 'JetBrains Mono', monospace; line-height: 1.6; overflow-x: hidden; }
-a { text-decoration: none; color: inherit; }
+/* 70 / 20 / 10 colour rule
+   70% dominant : deep navy      --ink  / --ink2
+   20% secondary: blue surfaces  --surf / --surf2 (cards, bars, panels)
+   10% accent   : aqua           --acc  (drop, buttons, highlights only) */
+:root{--ink:#071225;--ink2:#0a1a33;--surf:#12294a;--surf2:#183862;--acc:#3fd2f0;--tx:#eaf2fb;--mut:#9db3cc;--line:rgba(157,179,204,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--tx);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.15}
 
-/* SPLASH */
-#flutter-splash { position: fixed; inset: 0; z-index: 9999; background: var(--md-sys-color-background); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; transition: opacity .6s ease .2s, visibility .6s .2s; }
-#flutter-splash.hidden { opacity: 0; visibility: hidden; }
-.splash-logo { position: relative; width: 80px; height: 80px; }
-.splash-logo svg { width: 80px; height: 80px; }
-.flutter-wing { transform-origin: 50% 50%; animation: wingFlap 1.5s ease-in-out infinite alternate; }
-.flutter-wing-2 { transform-origin: 50% 50%; animation: wingFlap2 1.5s ease-in-out infinite alternate; }
-@keyframes wingFlap { from { transform: rotate(-5deg) scaleY(1); } to { transform: rotate(5deg) scaleY(1.05); } }
-@keyframes wingFlap2 { from { transform: rotate(5deg) scaleY(1.05); } to { transform: rotate(-5deg) scaleY(1); } }
-.splash-text { font-family: 'Rajdhani', sans-serif; font-size: 1.4rem; font-weight: 600; letter-spacing: .3em; color: var(--flutter-blue); text-transform: uppercase; }
-.splash-progress { width: 200px; height: 2px; background: var(--md-sys-color-outline); border-radius: 2px; overflow: hidden; }
-.splash-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--flutter-blue), var(--md-sys-color-secondary)); border-radius: 2px; animation: splashLoad 2s cubic-bezier(.4,0,.2,1) forwards; box-shadow: 0 0 8px var(--flutter-blue); }
-@keyframes splashLoad { to { width: 100%; } }
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 45%,var(--ink2),var(--ink) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+#drop{position:relative;width:110px;height:150px;background:none;border:0;cursor:pointer;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(63,210,240,.35))}
+#drop svg{width:100%;height:100%;overflow:visible}
+@keyframes bob{0%,100%{transform:translateY(-8px)}50%{transform:translateY(8px)}}
+.ring{position:absolute;left:50%;top:calc(50% + 96px);width:140px;height:34px;margin-left:-70px;border:1.5px solid rgba(63,210,240,.5);border-radius:50%;opacity:0;animation:ripple 3.4s ease-out infinite}
+.ring.r2{animation-delay:1.1s}.ring.r3{animation-delay:2.2s}
+@keyframes ripple{0%{transform:scale(.3);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.hint{margin-top:150px;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);animation:pulse 2.2s ease-in-out infinite}
+.iname{position:absolute;top:34px;font-family:'Space Grotesk';font-size:.9rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+@keyframes pulse{50%{opacity:.4}}
+#flood{position:fixed;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--acc);z-index:101;transform:scale(0);pointer-events:none}
+#flood.go{animation:flood 1.15s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes flood{0%{transform:scale(0)}55%{transform:scale(60);background:var(--acc)}100%{transform:scale(60);background:var(--ink);opacity:0}}
+#intro.out{animation:fade .5s ease .55s forwards}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+#drop.fall{animation:fall .55s cubic-bezier(.5,0,1,.6) forwards}
+@keyframes fall{to{transform:translateY(40px) scale(.2);opacity:0}}
 
-/* APP BAR */
-.app-bar { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(13,17,23,.85); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--md-sys-color-outline); display: flex; align-items: center; padding: 0 clamp(16px, 5vw, 80px); z-index: 1000; gap: 0; }
-.app-bar-title { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--flutter-blue); letter-spacing: .08em; margin-right: auto; display: flex; align-items: center; gap: 10px; }
-.app-bar-title .flutter-icon { width: 28px; height: 28px; }
-.nav-actions { display: flex; gap: 4px; align-items: center; }
-.nav-link { font-size: .72rem; padding: 8px 14px; border-radius: var(--shape-full); color: var(--md-sys-color-on-surface-variant); transition: background .2s, color .2s; letter-spacing: .04em; font-weight: 500; }
-.nav-link:hover { background: rgba(88,166,255,.1); color: var(--flutter-blue); }
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(7,18,37,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .8s cubic-bezier(.2,.8,.2,1) .6s}
+.ready nav{transform:none}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:1.05rem}
+.logo i{font-style:normal;color:var(--acc)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:.88rem;color:var(--mut)}
+nav ul a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:.92rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn.p{background:var(--acc);color:var(--ink)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(63,210,240,.35)}
+.btn.g{border:1px solid var(--line);color:var(--tx)}
+.btn.g:hover{background:var(--surf);transform:translateY(-2px)}
+nav .btn{padding:8px 18px;font-size:.82rem}
 
-#bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.scaffold-body { padding-top: 64px; position: relative; z-index: 1; }
+/* LAYOUT */
+main{opacity:0}
+.ready main{opacity:1}
+section{padding:96px 5vw;max-width:1180px;margin:0 auto}
+.eyebrow{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:10px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:40px}
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
 
 /* HERO */
-.hero-section { min-height: calc(100vh - 64px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 60px; padding: clamp(40px, 8vw, 100px) clamp(20px, 5vw, 80px); position: relative; }
-.hero-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 600px 500px at 20% 50%, rgba(84,197,248,.04) 0%, transparent 70%), radial-gradient(ellipse 400px 400px at 80% 20%, rgba(63,185,80,.03) 0%, transparent 70%); pointer-events: none; }
-.hero-column { display: flex; flex-direction: column; gap: 24px; max-width: 680px; }
-
-.flutter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: var(--shape-full); border: 1px solid rgba(84,197,248,.3); background: rgba(84,197,248,.06); font-size: .68rem; color: var(--flutter-blue); letter-spacing: .12em; text-transform: uppercase; font-weight: 500; width: fit-content; opacity: 0; animation: fadeSlideUp .5s .4s ease forwards; }
-.flutter-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--md-sys-color-secondary); box-shadow: 0 0 6px var(--md-sys-color-secondary); animation: blink 2s ease-in-out infinite; }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
-
-.hero-headline { font-family: 'Rajdhani', sans-serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.01em; opacity: 0; animation: fadeSlideUp .6s .5s ease forwards; }
-.hero-headline .name-gradient { background: linear-gradient(135deg, var(--md-sys-color-on-background) 0%, var(--flutter-blue) 50%, var(--md-sys-color-secondary) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradientShift 5s linear infinite; }
-@keyframes gradientShift { to { background-position: 200% center; } }
-
-.hero-subtitle { font-size: clamp(.8rem, 1.5vw, 1rem); color: var(--md-sys-color-on-surface-variant); font-weight: 400; opacity: 0; animation: fadeSlideUp .5s .6s ease forwards; }
-.hero-subtitle .highlight { color: var(--flutter-blue); font-weight: 500; }
-.hero-body { font-size: .8rem; color: var(--md-sys-color-on-surface); max-width: 560px; line-height: 1.9; opacity: 0; animation: fadeSlideUp .5s .7s ease forwards; }
-.button-row { display: flex; flex-wrap: wrap; gap: 12px; opacity: 0; animation: fadeSlideUp .5s .8s ease forwards; }
-
-.md-filled-button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: var(--shape-full); background: var(--flutter-blue); color: #0d1117; font-size: .72rem; font-weight: 700; letter-spacing: .06em; font-family: 'JetBrains Mono', monospace; transition: box-shadow .25s, transform .2s; box-shadow: 0 0 20px rgba(84,197,248,.3); }
-.md-filled-button:hover { box-shadow: 0 0 35px rgba(84,197,248,.55); transform: translateY(-2px); }
-.md-outlined-button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 22px; border-radius: var(--shape-full); border: 1.5px solid var(--md-sys-color-outline); color: var(--md-sys-color-on-surface); font-size: .72rem; font-weight: 500; font-family: 'JetBrains Mono', monospace; letter-spacing: .04em; transition: border-color .25s, background .25s, color .25s; }
-.md-outlined-button:hover { border-color: var(--flutter-blue); background: rgba(84,197,248,.06); color: var(--flutter-blue); }
-
-/* PROFILE CARD */
-.profile-card-wrap { opacity: 0; animation: fadeIn .8s .6s ease forwards; }
-.profile-card { width: 280px; background: var(--md-sys-color-surface); border-radius: var(--shape-xl); border: 1px solid var(--md-sys-color-outline); padding: 36px 28px 32px; text-align: center; box-shadow: var(--elevation-3), 0 0 0 1px rgba(84,197,248,.07) inset; position: relative; overflow: hidden; animation: cardFloat 7s ease-in-out infinite; }
-.profile-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(84,197,248,.05) 0%, transparent 55%); pointer-events: none; }
-.profile-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--flutter-blue), var(--md-sys-color-secondary), transparent); }
-@keyframes cardFloat { 0%,100%{transform:translateY(0px) rotate(0deg)} 33%{transform:translateY(-12px) rotate(.5deg)} 66%{transform:translateY(-6px) rotate(-.4deg)} }
-
-.avatar-container { position: relative; width: 96px; height: 96px; margin: 0 auto 20px; }
-.avatar-ring { position: absolute; inset: -8px; border-radius: 50%; border: 1.5px dashed rgba(84,197,248,.4); animation: spinRing 12s linear infinite; }
-.avatar-ring-2 { position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed rgba(63,185,80,.25); animation: spinRing 20s linear infinite reverse; }
-@keyframes spinRing { to { transform: rotate(360deg); } }
-.avatar-circle { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, #0553b1 0%, #54c5f8 100%); display: flex; align-items: center; justify-content: center; font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 700; color: #fff; position: relative; z-index: 1; box-shadow: 0 0 0 3px rgba(84,197,248,.15), 0 8px 24px rgba(0,0,0,.4); animation: avatarGlow 4s ease-in-out infinite; }
-@keyframes avatarGlow { 0%,100%{box-shadow: 0 0 0 3px rgba(84,197,248,.15), 0 8px 24px rgba(0,0,0,.4)} 50%{box-shadow: 0 0 0 3px rgba(84,197,248,.3), 0 8px 32px rgba(84,197,248,.25)} }
-
-.status-dot { position: absolute; bottom: 4px; right: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--md-sys-color-secondary); border: 2px solid var(--md-sys-color-surface); box-shadow: 0 0 8px var(--md-sys-color-secondary); z-index: 2; animation: pulse-dot 2s ease-in-out infinite; }
-@keyframes pulse-dot { 0%,100%{box-shadow:0 0 6px var(--md-sys-color-secondary)} 50%{box-shadow:0 0 16px var(--md-sys-color-secondary),0 0 30px rgba(63,185,80,.3)} }
-
-.card-name { font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--md-sys-color-on-background); margin-bottom: 4px; }
-.card-handle { font-size: .65rem; color: var(--flutter-blue); letter-spacing: .12em; margin-bottom: 20px; }
-.tag-wrap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 20px; }
-.filter-chip { font-size: .58rem; padding: 4px 11px; border-radius: var(--shape-full); background: var(--md-sys-color-surface-variant); border: 1px solid var(--md-sys-color-outline); color: var(--md-sys-color-on-surface-variant); letter-spacing: .06em; }
-.card-divider { height: 1px; background: var(--md-sys-color-outline); margin: 16px 0; }
-.card-stat-row { display: flex; justify-content: space-around; }
-.card-stat { text-align: center; }
-.stat-value { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--flutter-blue); }
-.stat-label { font-size: .58rem; color: var(--md-sys-color-on-surface-variant); letter-spacing: .08em; }
-
-/* SECTIONS */
-.section { padding: clamp(60px, 8vw, 100px) clamp(20px, 5vw, 80px); border-top: 1px solid var(--md-sys-color-outline); }
-.section-header { margin-bottom: 48px; }
-.overline { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--md-sys-color-secondary); margin-bottom: 8px; }
-.section-headline { font-family: 'Rajdhani', sans-serif; font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--md-sys-color-on-background); line-height: 1.1; }
-
-.reveal { opacity: 0; transition: opacity .65s ease, transform .65s ease; }
-.reveal.up    { transform: translateY(40px); }
-.reveal.left  { transform: translateX(-50px); }
-.reveal.right { transform: translateX(50px); }
-.reveal.in    { opacity: 1; transform: none; }
+#hero{min-height:100vh;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-top:120px;position:relative}
+#hero::before{content:'';position:absolute;right:-10%;top:10%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(24,56,98,.9),transparent 65%);z-index:-1}
+.role{color:var(--mut);font-size:1rem;margin-bottom:14px}
+h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+h1 span{display:block;color:var(--acc)}
+.sub{font-size:1.25rem;color:var(--tx);margin:6px 0 20px;font-weight:500}
+.lead{color:var(--mut);max-width:560px;margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.contacts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.88rem;color:var(--mut)}
+.contacts a:hover{color:var(--acc)}
+.card-id{background:linear-gradient(160deg,var(--surf2),var(--surf));border:1px solid var(--line);border-radius:28px;padding:34px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.avatar{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:var(--ink);border:2px solid var(--acc);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:1.9rem;color:var(--acc)}
+.card-id h3{font-size:1.25rem}
+.card-id p{color:var(--mut);font-size:.88rem;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tag{font-size:.74rem;padding:5px 12px;border-radius:999px;background:var(--ink);border:1px solid var(--line);color:var(--tx)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:'Space Grotesk';font-size:1.4rem;color:var(--acc)}
+.stats small{color:var(--mut);font-size:.72rem}
 
 /* SKILLS */
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-.skill-tile { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: var(--shape-lg); padding: 20px 22px; transition: border-color .25s, box-shadow .25s; }
-.skill-tile:hover { border-color: rgba(84,197,248,.4); box-shadow: 0 0 0 1px rgba(84,197,248,.1) inset, var(--elevation-2); }
-.skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.skill-label { font-size: .75rem; font-weight: 500; color: var(--md-sys-color-on-surface); }
-.skill-value { font-family: 'Rajdhani', sans-serif; font-size: .9rem; font-weight: 700; color: var(--flutter-blue); }
-.progress-track { height: 4px; background: var(--md-sys-color-surface-variant); border-radius: 4px; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--flutter-sky), var(--flutter-blue), var(--md-sys-color-secondary)); width: 0%; transition: width 1.4s cubic-bezier(.4,0,.2,1); }
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px}
+.sk{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.sk div{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:10px}
+.sk em{font-style:normal;color:var(--acc);font-weight:600}
+.bar{height:6px;border-radius:6px;background:var(--surf)}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:var(--acc);transition:width 1.4s cubic-bezier(.2,.8,.2,1) .2s}
 
 /* PROJECTS */
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-.project-card { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: var(--shape-xl); padding: 28px; position: relative; overflow: hidden; transition: transform .3s cubic-bezier(.4,0,.2,1), border-color .3s, box-shadow .3s; display: flex; flex-direction: column; }
-.project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--flutter-sky), var(--flutter-blue), var(--md-sys-color-secondary)); opacity: 0; transition: opacity .3s; }
-.project-card:hover { transform: translateY(-5px); border-color: rgba(84,197,248,.3); box-shadow: 0 16px 40px rgba(0,0,0,.4), 0 0 0 1px rgba(84,197,248,.08) inset; }
-.project-card:hover::before { opacity: 1; }
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pc{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s,background .35s}
+.pc:hover{transform:translateY(-6px);border-color:rgba(63,210,240,.45);background:var(--surf)}
+.pc:last-child{grid-column:span 2}
+.pc.big{grid-column:span 2;background:linear-gradient(150deg,var(--surf2),var(--surf))}
+.cat{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:8px;font-weight:600}
+.pc h3{font-size:1.25rem;margin-bottom:10px}
+.pc p{color:var(--mut);font-size:.9rem;flex:1;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips span{font-size:.7rem;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--mut);border:1px solid var(--line)}
+.gh{font-size:.84rem;font-weight:600;color:var(--tx);display:inline-flex;gap:6px;align-items:center}
+.gh:hover{color:var(--acc)}
 
-/* AI badge for Sign_Sense */
-.project-card.featured { border-color: rgba(84,197,248,.25); background: linear-gradient(160deg, rgba(84,197,248,.04) 0%, var(--md-sys-color-surface) 50%); }
-.project-card.featured::after { content: '✦ AI'; position: absolute; top: 16px; right: 16px; font-size: .55rem; font-weight: 700; letter-spacing: .12em; padding: 3px 9px; border-radius: var(--shape-full); background: rgba(84,197,248,.12); border: 1px solid rgba(84,197,248,.3); color: var(--flutter-blue); }
+/* TIMELINE / EDU */
+.tl{border-left:2px solid var(--surf2);padding-left:30px;position:relative}
+.tl::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl h3{font-size:1.3rem}.tl .when{color:var(--acc);font-size:.85rem;font-weight:600;margin:4px 0 2px}
+.tl .org{color:var(--mut);margin-bottom:14px}
+.tl ul{list-style:none;display:grid;gap:8px;color:var(--tx);font-size:.95rem}
+.tl li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:12px;vertical-align:middle}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.panel{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:28px}
+.panel h3{font-size:1.15rem;margin-bottom:4px}.panel .m{color:var(--mut);font-size:.9rem;margin-bottom:14px}
+.cert{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.cert b{display:block;font-size:.95rem}.cert small{color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lang{background:var(--surf);border-radius:22px;padding:26px;border:1px solid var(--line)}
+.lang h3{font-size:1.2rem}.lang p{color:var(--mut);font-size:.9rem}
+.soft{display:flex;flex-wrap:wrap;gap:10px}
+.soft span{padding:10px 18px;border-radius:999px;background:var(--ink2);border:1px solid var(--line);font-size:.9rem}
 
-.proj-category { font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--md-sys-color-secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-.proj-category::before { content: ''; display: inline-block; width: 16px; height: 1px; background: var(--md-sys-color-secondary); }
-.proj-title { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--md-sys-color-on-background); margin-bottom: 12px; }
-.proj-description { font-size: .73rem; color: var(--md-sys-color-on-surface-variant); line-height: 1.8; margin-bottom: 20px; flex: 1; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
-.tech-chip { font-size: .58rem; padding: 4px 11px; border-radius: var(--shape-full); background: rgba(84,197,248,.08); border: 1px solid rgba(84,197,248,.2); color: var(--flutter-blue); letter-spacing: .06em; }
-.github-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: var(--shape-full); background: var(--md-sys-color-surface-variant); border: 1px solid var(--md-sys-color-outline); color: var(--md-sys-color-on-surface); font-size: .65rem; font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: .04em; width: fit-content; transition: background .2s, border-color .2s, color .2s; }
-.github-btn svg { width: 13px; height: 13px; fill: currentColor; }
-.github-btn:hover { background: rgba(84,197,248,.1); border-color: var(--flutter-blue); color: var(--flutter-blue); }
+/* CONTACT */
+#contact{text-align:center}
+.cbox{background:linear-gradient(160deg,var(--surf2),var(--surf));border:1px solid var(--line);border-radius:32px;padding:64px 24px}
+.cbox h2{margin-bottom:12px}.cbox p{color:var(--mut);margin-bottom:28px}
+.cbox .cta{justify-content:center;margin-bottom:0}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px 5vw 50px}
 
-/* EDUCATION */
-.edu-card { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: var(--shape-xl); padding: 32px; margin-bottom: 16px; transition: border-color .25s; position: relative; overflow: hidden; }
-.edu-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--flutter-blue), var(--md-sys-color-secondary)); border-radius: 0 2px 2px 0; }
-.edu-card:hover { border-color: rgba(84,197,248,.3); }
-.edu-institute { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--flutter-blue); margin-bottom: 8px; }
-.edu-degree { font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--md-sys-color-on-background); margin-bottom: 6px; }
-.edu-year { font-size: .7rem; color: var(--md-sys-color-on-surface-variant); margin-bottom: 18px; }
-.course-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.course-chip { font-size: .62rem; padding: 5px 13px; border-radius: var(--shape-full); border: 1px solid var(--md-sys-color-outline); color: var(--md-sys-color-on-surface-variant); }
-.cert-tile { display: flex; align-items: center; gap: 16px; padding: 16px 22px; background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: var(--shape-lg); margin-bottom: 12px; transition: border-color .25s, background .25s; }
-.cert-tile:hover { background: var(--md-sys-color-surface-variant); border-color: rgba(84,197,248,.25); }
-.cert-leading { width: 44px; height: 44px; border-radius: var(--shape-md); background: linear-gradient(135deg, var(--flutter-sky), var(--flutter-blue)); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
-.cert-title { font-size: .83rem; font-weight: 600; color: var(--md-sys-color-on-surface); }
-.cert-sub { font-size: .68rem; color: var(--md-sys-color-on-surface-variant); margin-top: 3px; }
-
-/* SOFT SKILLS */
-.soft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-.soft-card { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: var(--shape-lg); padding: 24px 20px; text-align: center; transition: border-color .25s, transform .25s; }
-.soft-card:hover { border-color: rgba(63,185,80,.3); transform: translateY(-3px); }
-.soft-emoji { font-size: 1.7rem; margin-bottom: 10px; }
-.soft-text { font-size: .75rem; font-family: 'Rajdhani', sans-serif; font-weight: 600; color: var(--md-sys-color-on-surface); letter-spacing: .04em; }
-
-/* LANGUAGES */
-.lang-row { display: flex; gap: 16px; flex-wrap: wrap; }
-.lang-card { flex: 1; min-width: 200px; background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: var(--shape-xl); padding: 28px; display: flex; align-items: center; gap: 16px; transition: border-color .25s; }
-.lang-card:hover { border-color: rgba(84,197,248,.3); }
-.lang-flag { width: 48px; height: 48px; border-radius: var(--shape-md); background: var(--md-sys-color-surface-variant); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-.lang-name { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--md-sys-color-on-background); }
-.lang-level { font-size: .68rem; color: var(--md-sys-color-secondary); margin-top: 3px; letter-spacing: .06em; }
-
-/* FOOTER */
-.footer { padding: 36px clamp(20px, 5vw, 80px); border-top: 1px solid var(--md-sys-color-outline); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-.footer-copy { font-size: .68rem; color: var(--md-sys-color-on-surface-variant); }
-.footer-copy span { color: var(--flutter-blue); }
-.footer-links { display: flex; gap: 8px; flex-wrap: wrap; }
-.footer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--shape-full); border: 1px solid var(--md-sys-color-outline); font-size: .65rem; color: var(--md-sys-color-on-surface-variant); transition: border-color .2s, color .2s; }
-.footer-pill svg { width: 12px; height: 12px; fill: currentColor; }
-.footer-pill:hover { border-color: var(--flutter-blue); color: var(--flutter-blue); }
-
-/* FAB */
-.fab { position: fixed; bottom: 28px; right: 28px; width: 56px; height: 56px; border-radius: 16px; background: var(--flutter-blue); color: #0d1117; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 14px rgba(84,197,248,.35); z-index: 500; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s, transform .25s; }
-.fab.visible { opacity: 1; visibility: visible; }
-.fab:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(84,197,248,.5); }
-
-@keyframes fadeSlideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-@keyframes fadeIn { from{opacity:0} to{opacity:1} }
-
-@media (max-width: 840px) {
-  .hero-section { grid-template-columns: 1fr; text-align: center; }
-  .hero-column { align-items: center; }
-  .hero-body { text-align: left; }
-  .profile-card-wrap { order: -1; }
-  .nav-actions { display: none; }
+@media(max-width:900px){
+ nav ul{display:none}
+ #hero{grid-template-columns:1fr;padding-top:100px;gap:36px}
+ .skills,.two,.langs{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}.pc.big,.pc:last-child{grid-column:auto}
+ section{padding:64px 6vw}
 }
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
-<body>
+<body class="locked">
 
-<div id="flutter-splash">
-  <div class="splash-logo">
-    <svg viewBox="0 0 66 75" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path class="flutter-wing" d="M37.7 0L0 37.7l10.6 10.6L58.9 0H37.7z" fill="#54C5F8"/>
-      <path class="flutter-wing-2" d="M37.7 29.6L16.2 51.1l10.7 10.7 10.8-10.8L58.9 29.6H37.7z" fill="#01BDFD"/>
-      <path d="M16.2 51.1l10.7 10.7L16.2 72.5 5.5 61.8l10.7-10.7z" fill="#00B4AB"/>
-      <path d="M26.9 61.8l10.8 10.7H16.2l10.7-10.7z" fill="#54C5F8" opacity=".6"/>
+<div id="intro" role="button" tabindex="0" aria-label="Open CV">
+  <div class="iname">Marwan AbdelRahim</div>
+  <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+  <button id="drop" aria-label="Click the water drop">
+    <svg viewBox="0 0 100 140"><defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cecff"/><stop offset="1" stop-color="#2aa9d4"/></linearGradient>
+      <radialGradient id="g2" cx=".35" cy=".3" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <path d="M50 4C50 4 8 58 8 92a42 42 0 0 0 84 0C92 58 50 4 50 4Z" fill="url(#g1)"/>
+      <path d="M50 4C50 4 8 58 8 92a42 42 0 0 0 84 0C92 58 50 4 50 4Z" fill="url(#g2)"/>
+      <path d="M26 96a24 24 0 0 0 16 22" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
     </svg>
-  </div>
-  <div class="splash-text">Marwan.dev</div>
-  <div class="splash-progress"><div class="splash-bar"></div></div>
+  </button>
+  <div class="hint">Click the drop</div>
 </div>
+<div id="flood"></div>
 
-<canvas id="bg-canvas"></canvas>
+<nav>
+  <a class="logo" href="#hero">Marwan<i>.</i></a>
+  <ul><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#languages">Languages</a></li></ul>
+  <a class="btn p" href="mailto:marwanalihffj@gmail.com">Contact</a>
+</nav>
 
-<header class="app-bar">
-  <div class="app-bar-title">
-    <svg class="flutter-icon" viewBox="0 0 66 75" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M37.7 0L0 37.7l10.6 10.6L58.9 0H37.7z" fill="#54C5F8"/>
-      <path d="M37.7 29.6L16.2 51.1l10.7 10.7 10.8-10.8L58.9 29.6H37.7z" fill="#01BDFD"/>
-      <path d="M16.2 51.1l10.7 10.7L16.2 72.5 5.5 61.8l10.7-10.7z" fill="#00B4AB"/>
-    </svg>
-    marwan.dev
+<main>
+<section id="hero">
+  <div>
+    <div class="role rv">Flutter Developer · BIS Graduate · Egypt</div>
+    <h1 class="rv">Marwan<span>AbdelRahim</span></h1>
+    <div class="sub rv">Cross-Platform Mobile Developer · Flutter &amp; Dart</div>
+    <p class="lead rv">Mobile Developer with a BIS degree, specializing in cross-platform apps using Flutter &amp; Dart. Proficient in clean architecture, Cubit/Bloc, REST APIs, and Firebase. Able to independently design and deliver complete mobile apps, from requirements analysis to deployment-ready builds. Approaching mid-level proficiency with 8+ projects delivered.</p>
+    <div class="cta rv">
+      <a class="btn p" href="mailto:marwanalihffj@gmail.com">Email me</a>
+      <a class="btn g" href="https://linkedin.com/in/marwan-ali-4425aa356" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://github.com/marwanabdelrhiem" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="contacts rv"><a href="tel:+201066213056">+20 1066213056</a><a href="tel:+201550483722">+20 1550483722</a><span>Suez, Egypt</span></div>
   </div>
-  <nav class="nav-actions">
-    <a class="nav-link" href="#skills">Skills</a>
-    <a class="nav-link" href="#projects">Projects</a>
-    <a class="nav-link" href="#experience">Experience</a>
-    <a class="nav-link" href="#education">Education</a>
-    <a class="nav-link" href="#languages">Languages</a>
-  </nav>
-</header>
+  <aside class="card-id rv">
+    <div class="avatar">MA</div>
+    <h3>Marwan AbdelRahim</h3>
+    <p>@marwanabdelrhiem</p>
+    <div class="tags"><span class="tag">Clean Arch</span><span class="tag">Bloc/Cubit</span><span class="tag">REST API</span><span class="tag">Firebase</span><span class="tag">SQLite</span><span class="tag">Sign_Sense AI / CV</span></div>
+    <div class="stats"><div><b>10+</b><small>Projects</small></div><div><b>130h</b><small>Training</small></div><div><b>2025</b><small>Graduated</small></div></div>
+  </aside>
+</section>
 
-<div class="scaffold-body">
+<section id="skills">
+  <div class="eyebrow rv">Technical Proficiency</div><h2 class="rv">Core Skills</h2>
+  <div class="skills" id="skl"></div>
+</section>
 
-  <section class="hero-section">
-    <div class="hero-column">
-      <div class="flutter-chip">Flutter Developer · BIS Graduate · Egypt</div>
-      <h1 class="hero-headline">
-        <div class="name-gradient">Marwan</div>
-        <div class="name-gradient">AbdelRahim</div>
-      </h1>
-      <p class="hero-subtitle">Cross-Platform Mobile Developer · <span class="highlight">Flutter &amp; Dart</span></p>
-      <p class="hero-body">Mobile Developer with a BIS degree, specializing in cross-platform apps using Flutter &amp; Dart. Proficient in clean architecture, Cubit/Bloc, REST APIs, and Firebase. Able to independently design and deliver complete mobile apps — from requirements analysis to deployment-ready builds. Approaching mid-level proficiency with 8+ projects delivered.</p>
-      <div class="button-row">
-        <a class="md-filled-button" href="tel:201066213056">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-          +20 1066213056
-        </a>
-        <a class="md-outlined-button" href="tel:201550483722">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-          +20 1550483722
-        </a>
-        <a class="md-outlined-button" href="mailto:marwanalihffj@gmail.com">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          Email
-        </a>
-        <a class="md-outlined-button" href="https://linkedin.com/in/marwan-ali-4425aa356" target="_blank">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-          LinkedIn
-        </a>
-        <a class="md-outlined-button" href="https://github.com/marwanabdelrhiem" target="_blank">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
-          GitHub
-        </a>
-      </div>
-    </div>
-    <div class="profile-card-wrap">
-      <div class="profile-card">
-        <div class="avatar-container">
-          <div class="avatar-ring"></div>
-          <div class="avatar-ring-2"></div>
-          <div class="avatar-circle">MA</div>
-          <div class="status-dot"></div>
-        </div>
-        <div class="card-name">Marwan AbdelRahim</div>
-        <div class="card-handle">@marwanabdelrhiem</div>
-        <div class="tag-wrap">
-          <span class="filter-chip">Clean Arch</span>
-          <span class="filter-chip">Bloc/Cubit</span>
-          <span class="filter-chip">REST API</span>
-          <span class="filter-chip">Firebase</span>
-          <span class="filter-chip">SQLite</span>
-          <span class="filter-chip">Sign_Sense</span>
-          <span class="filter-chip">AI / CV</span>
-        </div>
-        <div class="card-divider"></div>
-        <div class="card-stat-row">
-          <div class="card-stat"><div class="stat-value">10+</div><div class="stat-label">Projects</div></div>
-          <div class="card-stat"><div class="stat-value">130h</div><div class="stat-label">Training</div></div>
-          <div class="card-stat"><div class="stat-value">2025</div><div class="stat-label">Graduated</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="projects">
+  <div class="eyebrow rv">What I've Built</div><h2 class="rv">Projects</h2>
+  <div class="grid" id="prj"></div>
+</section>
 
-  <!-- SKILLS -->
-  <section class="section" id="skills">
-    <div class="section-header reveal up">
-      <div class="overline">Technical Proficiency</div>
-      <h2 class="section-headline">Core Skills</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="reveal left" style="transition-delay:.04s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">Flutter &amp; Dart</span><span class="skill-value">92%</span></div><div class="progress-track"><div class="progress-fill" style="--w:92%"></div></div></div></div>
-      <div class="reveal right" style="transition-delay:.08s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">State Management (Bloc/Cubit)</span><span class="skill-value">88%</span></div><div class="progress-track"><div class="progress-fill" style="--w:88%"></div></div></div></div>
-      <div class="reveal left" style="transition-delay:.12s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">Firebase (Auth + Firestore)</span><span class="skill-value">85%</span></div><div class="progress-track"><div class="progress-fill" style="--w:85%"></div></div></div></div>
-      <div class="reveal right" style="transition-delay:.16s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">REST API Integration</span><span class="skill-value">86%</span></div><div class="progress-track"><div class="progress-fill" style="--w:86%"></div></div></div></div>
-      <div class="reveal left" style="transition-delay:.2s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">Clean Architecture / MVC</span><span class="skill-value">83%</span></div><div class="progress-track"><div class="progress-fill" style="--w:83%"></div></div></div></div>
-      <div class="reveal right" style="transition-delay:.24s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">SQLite / Database Design</span><span class="skill-value">80%</span></div><div class="progress-track"><div class="progress-fill" style="--w:80%"></div></div></div></div>
-      <div class="reveal left" style="transition-delay:.28s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">Systems Analysis &amp; BPM</span><span class="skill-value">82%</span></div><div class="progress-track"><div class="progress-fill" style="--w:82%"></div></div></div></div>
-      <div class="reveal right" style="transition-delay:.32s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">Git &amp; GitHub</span><span class="skill-value">78%</span></div><div class="progress-track"><div class="progress-fill" style="--w:78%"></div></div></div></div>
-      <div class="reveal left" style="transition-delay:.36s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">C++</span><span class="skill-value">70%</span></div><div class="progress-track"><div class="progress-fill" style="--w:70%"></div></div></div></div>
-      <div class="reveal right" style="transition-delay:.40s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">HTML &amp; CSS</span><span class="skill-value">75%</span></div><div class="progress-track"><div class="progress-fill" style="--w:75%"></div></div></div></div>
-      <div class="reveal left" style="transition-delay:.44s"><div class="skill-tile"><div class="skill-header"><span class="skill-label">Android SDK</span><span class="skill-value">76%</span></div><div class="progress-track"><div class="progress-fill" style="--w:76%"></div></div></div></div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="section" id="projects">
-    <div class="section-header reveal up">
-      <div class="overline">What I've Built</div>
-      <h2 class="section-headline">Projects</h2>
-    </div>
-    <div class="projects-grid">
-
-      <!-- ✦ SIGN_SENSE — NEW FEATURED PROJECT -->
-      <div class="reveal up" style="transition-delay:.02s">
-        <div class="project-card featured">
-          <div class="proj-category">AI · Computer Vision</div>
-          <div class="proj-title">Sign_Sense</div>
-          <div class="proj-description">Real-time sign language recognition app powered by AI and computer vision. Translates hand gestures into text to bridge communication between the hearing-impaired and others — built with Flutter for a seamless cross-platform experience.</div>
-          <div class="chip-row">
-            <span class="tech-chip">Flutter</span>
-            <span class="tech-chip">Dart</span>
-            <span class="tech-chip">AI / ML</span>
-            <span class="tech-chip">Computer Vision</span>
-            <span class="tech-chip">Camera API</span>
-          </div>
-          <a class="github-btn" href="https://github.com/marwanabdelrhiem/Sign_Sense" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-      </div>
-
-      <div class="reveal up" style="transition-delay:.05s">
-        <div class="project-card">
-          <div class="proj-category">frist Project</div>
-          <div class="proj-title">ToDo App</div>
-          <div class="proj-description">Full task management system with local SQLite database. CRUD operations in modular, scalable clean architecture with Cubit state management and optimized queries.</div>
-          <div class="chip-row"><span class="tech-chip">Flutter</span><span class="tech-chip">Dart</span><span class="tech-chip">SQLite</span><span class="tech-chip">Cubit</span><span class="tech-chip">Clean Arch</span></div>
-        </div>
-      </div>
-
-      <div class="reveal up" style="transition-delay:.1s">
-        <div class="project-card">
-          <div class="proj-category">College Project</div>
-          <div class="proj-title">DentCare</div>
-          <div class="proj-description">Dental clinic management system covering patients, appointments, and doctor schedules. Firebase Auth for secure login with Firestore for patient data and treatment history.</div>
-          <div class="chip-row"><span class="tech-chip">Flutter</span><span class="tech-chip">Firebase</span><span class="tech-chip">Firestore</span><span class="tech-chip">Auth</span></div>
-        </div>
-      </div>
-
-      <div class="reveal up" style="transition-delay:.15s">
-        <div class="project-card">
-          <div class="proj-category">API Integration</div>
-          <div class="proj-title">News App</div>
-          <div class="proj-description">Categorized business news platform with search, filters, and fast loading via REST API integration and Cubit state management.</div>
-          <div class="chip-row"><span class="tech-chip">Flutter</span><span class="tech-chip">REST API</span><span class="tech-chip">Cubit</span></div>
-          <a class="github-btn" href="https://github.com/marwanabdelrhiem/news_app" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>View on GitHub</a>
-        </div>
-      </div>
-
-      <div class="reveal up" style="transition-delay:.2s">
-        <div class="project-card">
-          <div class="proj-category">UI Focus</div>
-          <div class="proj-title">Bookly App</div>
-          <div class="proj-description">Online book browsing platform with clean UI, network handling, and seamless API integration for a smooth reading discovery experience.</div>
-          <div class="chip-row"><span class="tech-chip">Flutter</span><span class="tech-chip">REST API</span></div>
-          <a class="github-btn" href="https://github.com/marwanabdelrhiem/bookly" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>View on GitHub</a>
-        </div>
-      </div>
-
-      <div class="reveal up" style="transition-delay:.25s">
-        <div class="project-card">
-          <div class="proj-category">Clean Architecture</div>
-          <div class="proj-title">Meal App</div>
-          <div class="proj-description">Meal planning application with advanced filters and favorites system built using Provider and clean architecture patterns.</div>
-          <div class="chip-row"><span class="tech-chip">Flutter</span><span class="tech-chip">Provider</span><span class="tech-chip">Clean Arch</span></div>
-          <a class="github-btn" href="https://github.com/marwanabdelrhiem/MEAL_APP2" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>View on GitHub</a>
-        </div>
-      </div>
-
-      <div class="reveal up" style="transition-delay:.3s">
-        <div class="project-card">
-          <div class="proj-category">Open Source</div>
-          <div class="proj-title">TokuApp</div>
-          <div class="proj-description">A beginner-focused Japanese learning app covering 4 topic modules — numbers, family members, colors, and basic phrases. Designed a simple, user-friendly UI optimized for learners with no prior language knowledge, while simultaneously managing UX design, content structuring, and state logic.</div>
-          <div class="chip-row"><span class="tech-chip">Flutter</span><span class="tech-chip">Dart</span><span class="tech-chip">Open Source</span></div>
-          <a class="github-btn" href="https://github.com/marwanabdelrhiem/TokuApp" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>View on GitHub</a>
-        </div>
-      </div>
-
-      
-
-      <div class="reveal up" style="transition-delay:.35s">
-        <div class="project-card">
-          <div class="proj-category">Real-Time · Firebase</div>
-          <div class="proj-title">Chat App</div>
-          <div class="proj-description">Real-time messaging application with one-to-one chat, user authentication via Firebase Auth, and live message sync using Firebase Firestore. Clean UI with efficient Cubit state management for a smooth, responsive chat experience.</div>
-          <div class="chip-row">
-            <span class="tech-chip">Flutter</span>
-            <span class="tech-chip">Dart</span>
-            <span class="tech-chip">Firebase</span>
-            <span class="tech-chip">Firestore</span>
-            <span class="tech-chip">Firebase Auth</span>
-            <span class="tech-chip">Cubit</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal up" style="transition-delay:.15s">
-        <div class="project-card">
-          <div class="proj-category">REST API</div>
-          <div class="proj-title">Weather App</div>
-          <div class="proj-description">Location-based weather application displaying real-time forecasts, temperature, humidity, and weather conditions using the OpenWeatherMap REST API. Features clean error handling, loading states, and a responsive UI adaptable to any screen size.</div>
-          <div class="chip-row"><span class="tech-chip">Flutter</span><span class="tech-chip">REST API</span><span class="tech-chip">Cubit</span></div>
-          <a class="github-btn" href="https://github.com/marwanabdelrhiem/weather_app" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>View on GitHub</a>
-        </div>
-      </div>
-
-      <div class="reveal up" style="transition-delay:.45s">
-        <div class="project-card">
-          <div class="proj-category">Open Source</div>
-          <div class="proj-title">Eazy App</div>
-          <div class="proj-description">Open-source Flutter application focused on practical real-world functionality with clean, maintainable code structure.</div>
-          <div class="chip-row"><span class="tech-chip">Flutter</span><span class="tech-chip">Dart</span><span class="tech-chip">Open Source</span></div>
-          <a class="github-btn" href="https://github.com/marwanabdelrhiem/Eazy_App" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>View on GitHub</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="section" id="experience">
-    <div class="section-header reveal up">
-      <div class="overline">Professional Experience</div>
-      <h2 class="section-headline">Work History</h2>
-    </div>
-    <div class="reveal left">
-      <div class="edu-card">
-        <div class="edu-institute">Flutter Mobile Developer — Independent Project Work</div>
-        <div class="edu-degree">Self-Directed Mobile Development</div>
-        <div class="edu-year">Jan 2023 – Present</div>
-        <div class="course-chips">
-          <span class="course-chip">Designed &amp; built 8+ complete cross-platform apps independently</span>
-          <span class="course-chip">Full development lifecycle: UI/UX → tested builds</span>
-          <span class="course-chip">~40% faster data retrieval via optimized SQLite queries (ToDo App)</span>
-          <span class="course-chip">Digitized clinic scheduling workflow — DentCare</span>
-          <span class="course-chip">REST API integration across 3+ apps with error handling</span>
-          <span class="course-chip">BIS analysis methods applied across all projects</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section class="section" id="education">
-    <div class="section-header reveal up">
-      <div class="overline">Academic Background</div>
-      <h2 class="section-headline">Education &amp; Certifications</h2>
-    </div>
-    <div class="reveal left">
-      <div class="edu-card">
-        <div class="edu-institute">Higher Institute for Computers &amp; Information Systems — Fifth Settlement, Cairo</div>
-        <div class="edu-degree">Bachelor's in Business Information Systems (BIS)</div>
-        <div class="edu-year">Graduation: May 2025</div>
-        <div class="course-chips">
-          <span class="course-chip">Business Process Modeling</span>
-          <span class="course-chip">Systems Analysis &amp; Design</span>
-          <span class="course-chip">Database Design &amp; SQL</span>
-          <span class="course-chip">Decision Support Systems</span>
-          <span class="course-chip">IT Project Management</span>
-          <span class="course-chip">Information Systems Strategy</span>
-        </div>
-      </div>
-    </div>
-    <div class="reveal right" style="transition-delay:.1s">
-      <div class="cert-tile"><div class="cert-leading">🏆</div><div><div class="cert-title">Flutter Diploma (130 hours)</div><div class="cert-sub">Instant Software Solutions · 2025</div></div></div>
-    </div>
-    <div class="reveal right" style="transition-delay:.18s">
-      <div class="cert-tile"><div class="cert-leading">📱</div><div><div class="cert-title">Flutter Developer Training (1 Month)</div><div class="cert-sub">Instant Software Solutions · 2025</div></div></div>
-    </div>
-  </section>
-
-  <!-- SOFT SKILLS -->
-  <section class="section" id="soft-skills">
-    <div class="section-header reveal up">
-      <div class="overline">Beyond the Code</div>
-      <h2 class="section-headline">Soft Skills</h2>
-    </div>
-    <div class="soft-grid">
-      <div class="reveal up" style="transition-delay:.05s"><div class="soft-card"><div class="soft-emoji">🧠</div><div class="soft-text">Analytical Thinking &amp; Problem Solving</div></div></div>
-      <div class="reveal up" style="transition-delay:.1s"><div class="soft-card"><div class="soft-emoji">⚙️</div><div class="soft-text">Business Process Understanding</div></div></div>
-      <div class="reveal up" style="transition-delay:.15s"><div class="soft-card"><div class="soft-emoji">🤝</div><div class="soft-text">Team Collaboration &amp; Communication</div></div></div>
-      <div class="reveal up" style="transition-delay:.2s"><div class="soft-card"><div class="soft-emoji">⚡</div><div class="soft-text">Fast Learning</div></div></div>
-      <div class="reveal up" style="transition-delay:.25s"><div class="soft-card"><div class="soft-emoji">🔍</div><div class="soft-text">Attention to Detail</div></div></div>
-    </div>
-  </section>
-
-  <!-- LANGUAGES -->
-  <section class="section" id="languages">
-  <div class="section-header reveal up">
-    <div class="overline">Communication</div>
-    <h2 class="section-headline">Languages</h2>
+<section id="experience">
+  <div class="eyebrow rv">Professional Experience</div><h2 class="rv">Work History</h2>
+  <div class="tl rv">
+    <h3>Flutter Mobile Developer</h3>
+    <div class="when">Jan 2023 – Present</div>
+    <div class="org">Independent Project Work · Self-Directed Mobile Development</div>
+    <ul>
+      <li>Designed &amp; built 8+ complete cross-platform apps independently</li>
+      <li>Full development lifecycle: UI/UX → tested builds</li>
+      <li>~40% faster data retrieval via optimized SQLite queries (ToDo App)</li>
+      <li>Digitized clinic scheduling workflow (DentCare)</li>
+      <li>REST API integration across 3+ apps with error handling</li>
+      <li>BIS analysis methods applied across all projects</li>
+    </ul>
   </div>
+</section>
 
-  <div class="lang-row">
-    <div class="reveal left">
-      <div class="lang-card">
-        <div class="lang-flag">🇪🇬</div>
-        <div>
-          <div class="lang-name">Arabic</div>
-          <div class="lang-level">Native Speaker</div>
-        </div>
-      </div>
+<section id="education">
+  <div class="eyebrow rv">Academic Background</div><h2 class="rv">Education &amp; Certifications</h2>
+  <div class="two">
+    <div class="panel rv">
+      <h3>Bachelor's in Business Information Systems (BIS)</h3>
+      <div class="m">Higher Institute for Computers &amp; Information Systems, Fifth Settlement, Cairo · Graduation: May 2025</div>
+      <div class="tags" style="justify-content:flex-start"><span class="tag">Business Process Modeling</span><span class="tag">Systems Analysis &amp; Design</span><span class="tag">Database Design &amp; SQL</span><span class="tag">Decision Support Systems</span><span class="tag">IT Project Management</span><span class="tag">Information Systems Strategy</span></div>
     </div>
-
-    <div class="reveal right">
-      <div class="lang-card">
-        <div class="lang-flag">🇬🇧</div>
-        <div>
-          <div class="lang-name">English</div>
-          <div class="lang-level">Upper-Intermediate Proficiency (B2)</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="reveal right">
-      <div class="lang-card">
-        <div class="lang-flag">🇩🇪</div>
-        <div>
-          <div class="lang-name">German</div>
-          <div class="lang-level">Beginner (A1)</div>
-        </div>
-      </div>
+    <div class="panel rv">
+      <div class="cert" style="border:0;padding-top:0"><span class="dot"></span><div><b>Flutter Diploma (130 hours)</b><small>Instant Software Solutions · 2025</small></div></div>
+      <div class="cert"><span class="dot"></span><div><b>Flutter Developer Training (1 Month)</b><small>Instant Software Solutions · 2025</small></div></div>
     </div>
   </div>
 </section>
 
-  <footer class="footer">
-    <div class="footer-copy">Built with <span>Flutter</span> spirit — <span>Marwan AbdelRahim</span> · Suez, Egypt · 2025</div>
-    <div class="footer-links">
-      <a class="footer-pill" href="https://github.com/marwanabdelrhiem" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48l-.01-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>GitHub</a>
-      <a class="footer-pill" href="https://linkedin.com/in/marwan-ali-4425aa356" target="_blank"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
-      <a class="footer-pill" href="mailto:marwanalihffj@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
-    </div>
-  </footer>
-</div>
+<section id="soft-skills">
+  <div class="eyebrow rv">Beyond the Code</div><h2 class="rv">Soft Skills</h2>
+  <div class="soft rv"><span>Analytical Thinking &amp; Problem Solving</span><span>Business Process Understanding</span><span>Team Collaboration &amp; Communication</span><span>Fast Learning</span><span>Attention to Detail</span></div>
+</section>
 
-<button class="fab" id="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<section id="languages">
+  <div class="eyebrow rv">Communication</div><h2 class="rv">Languages</h2>
+  <div class="langs">
+    <div class="lang rv"><h3>Arabic</h3><p>Native Speaker</p></div>
+    <div class="lang rv"><h3>English</h3><p>Upper-Intermediate (B2)</p></div>
+    <div class="lang rv"><h3>German</h3><p>Beginner (A1)</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cbox rv">
+    <h2>Let's work together</h2>
+    <p>Open to Flutter Developer roles in Egypt, Germany and worldwide.</p>
+    <div class="cta"><a class="btn p" href="mailto:marwanalihffj@gmail.com">marwanalihffj@gmail.com</a><a class="btn g" href="https://linkedin.com/in/marwan-ali-4425aa356" target="_blank" rel="noopener">LinkedIn</a><a class="btn g" href="https://github.com/marwanabdelrhiem" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</section>
+</main>
+<footer>Marwan AbdelRahim · Suez, Egypt · 2025</footer>
 
 <script>
-window.addEventListener('load', () => { setTimeout(() => { document.getElementById('flutter-splash').classList.add('hidden'); }, 2200); });
+const skills=[["Flutter & Dart",92],["State Management (Bloc/Cubit)",88],["Firebase (Auth + Firestore)",85],["REST API Integration",86],["Clean Architecture / MVC",83],["SQLite / Database Design",80],["Systems Analysis & BPM",82],["Git & GitHub",78],["C++",70],["HTML & CSS",75],["Android SDK",76]];
+const G="https://github.com/marwanabdelrhiem/";
+const projects=[
+["AI · Computer Vision","Sign_Sense","Real-time sign language recognition app powered by AI and computer vision. Translates hand gestures into text to bridge communication between the hearing-impaired and others, built with Flutter for a seamless cross-platform experience.",["Flutter","Dart","AI / ML","Computer Vision","Camera API"],"Sign_Sense",1],
+["First Project","ToDo App","Full task management system with local SQLite database. CRUD operations in modular, scalable clean architecture with Cubit state management and optimized queries.",["Flutter","Dart","SQLite","Cubit","Clean Arch"]],
+["College Project","DentCare","Dental clinic management system covering patients, appointments, and doctor schedules. Firebase Auth for secure login with Firestore for patient data and treatment history.",["Flutter","Firebase","Firestore","Auth"]],
+["API Integration","News App","Categorized business news platform with search, filters, and fast loading via REST API integration and Cubit state management.",["Flutter","REST API","Cubit"],"news_app"],
+["UI Focus","Bookly App","Online book browsing platform with clean UI, network handling, and seamless API integration for a smooth reading discovery experience.",["Flutter","REST API"],"bookly"],
+["Clean Architecture","Meal App","Meal planning application with advanced filters and favorites system built using Provider and clean architecture patterns.",["Flutter","Provider","Clean Arch"],"MEAL_APP2"],
+["Open Source","TokuApp","A beginner-focused Japanese learning app covering 4 topic modules: numbers, family members, colors, and basic phrases. Designed a simple, user-friendly UI optimized for learners with no prior language knowledge, while simultaneously managing UX design, content structuring, and state logic.",["Flutter","Dart","Open Source"],"TokuApp"],
+["Real-Time · Firebase","Chat App","Real-time messaging application with one-to-one chat, user authentication via Firebase Auth, and live message sync using Firebase Firestore. Clean UI with efficient Cubit state management for a smooth, responsive chat experience.",["Flutter","Dart","Firebase","Firestore","Firebase Auth","Cubit"]],
+["REST API","Weather App","Location-based weather application displaying real-time forecasts, temperature, humidity, and weather conditions using the OpenWeatherMap REST API. Features clean error handling, loading states, and a responsive UI adaptable to any screen size.",["Flutter","REST API","Cubit"],"weather_app"],
+["Open Source","Eazy App","Open-source Flutter application focused on practical real-world functionality with clean, maintainable code structure.",["Flutter","Dart","Open Source"],"Eazy_App"]];
+document.getElementById('skl').innerHTML=skills.map(s=>`<div class="sk rv"><div><span>${s[0]}</span><em>${s[1]}%</em></div><div class="bar"><i data-w="${s[1]}"></i></div></div>`).join('');
+document.getElementById('prj').innerHTML=projects.map((p,i)=>`<article class="pc rv${p[5]?' big':''}" style="transition-delay:${(i%3)*.08}s"><div class="cat">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p><div class="chips">${p[3].map(c=>`<span>${c}</span>`).join('')}</div>${p[4]?`<a class="gh" href="${G+p[4]}" target="_blank" rel="noopener">View on GitHub →</a>`:''}</article>`).join('');
 
-(function() {
-  const c = document.getElementById('bg-canvas');
-  const ctx = c.getContext('2d');
-  let W, H, nodes = [];
-  const N = 55, R = 120;
-  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
-  resize(); window.addEventListener('resize', resize);
-  function Node() { this.x = Math.random()*W; this.y = Math.random()*H; this.vx = (Math.random()-.5)*.35; this.vy = (Math.random()-.5)*.35; this.r = Math.random()*1.5+.5; }
-  for (let i=0;i<N;i++) nodes.push(new Node());
-  function frame() {
-    ctx.clearRect(0,0,W,H);
-    nodes.forEach(n => { n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>W)n.vx*=-1; if(n.y<0||n.y>H)n.vy*=-1; });
-    for(let i=0;i<N;i++) for(let j=i+1;j<N;j++) { const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.hypot(dx,dy); if(d<R){ctx.beginPath();ctx.strokeStyle=`rgba(84,197,248,${(1-d/R)*.15})`;ctx.lineWidth=(1-d/R)*.8;ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.stroke();} }
-    nodes.forEach(n=>{ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle='rgba(84,197,248,.4)';ctx.fill();});
-    requestAnimationFrame(frame);
-  }
-  frame();
-})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.12});
+function observe(){document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 
-const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }); }, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-const skillObs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ const fill=e.target; fill.style.width=fill.style.getPropertyValue('--w')||'0%'; skillObs.unobserve(fill); } }); }, { threshold: 0.3 });
-document.querySelectorAll('.progress-fill').forEach(f => skillObs.observe(f));
-
-window.addEventListener('scroll', () => { const fab=document.getElementById('fab'); if(scrollY>400)fab.classList.add('visible'); else fab.classList.remove('visible'); });
+let opened=false;
+function openCV(){
+  if(opened)return;opened=true;
+  const intro=document.getElementById('intro'),drop=document.getElementById('drop'),flood=document.getElementById('flood');
+  drop.classList.add('fall');
+  flood.classList.add('go');
+  intro.classList.add('out');
+  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('ready');
+    document.querySelectorAll('#hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),150+i*140));
+    observe();},650);
+  setTimeout(()=>{intro.remove();flood.remove()},1400);
+}
+document.getElementById('intro').addEventListener('click',openCV);
+document.getElementById('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openCV()});
 </script>
 </body>
 </html>
